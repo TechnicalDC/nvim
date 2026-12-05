@@ -300,7 +300,7 @@ return {
 	-- LOG (POST FIX) {{{
 	postfix(".log",  fmt(
 		[[
-		message "{}" {} view-as alert-box.
+		message "{}" {}.
 		]], {
 			d(1, function (_, parent)
 				local capture = parent.snippet.env.POSTFIX_MATCH

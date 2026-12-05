@@ -18,6 +18,7 @@ return {
 		{ "<leader>fb",  function() require("snacks").picker.buffers() end,      desc = "Open buffers" },
 		{ "<leader>fe",  function() require("snacks").picker.explorer() end,      desc = "Open explorer" },
 		{ "<leader>fk",  function() require("snacks").picker.keymaps() end,      desc = "Keymaps" },
+		{ "<leader>fi",  function() require("snacks").picker.icons() end,      desc = "Icons" },
 		{ "<leader>fr",  function() require("snacks").picker.recent() end,      desc = "Open recent files" },
 		{ "<leader>fhi", function() require("snacks").picker.highlights() end,      desc = "Open highlights" },
 		{ "<leader>ff",  function() require("snacks").picker.files() end,   desc = "Open files" },
@@ -197,6 +198,9 @@ return {
 					},
 				}
 			}
+		},
+		styles = {
+			lazygit = { backdrop = 100}
 		},
 		notifier = { enabled = true, },
 		quickfile = { enabled = true },

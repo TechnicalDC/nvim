@@ -22,12 +22,12 @@ return {
 			ext_opts = {
 				[types.choiceNode] = {
 					active = {
-						virt_text = { { "" , "LuaSnipNode" } },
+						virt_text = { { "" , "LuaSnipNode" } },
 					},
 				},
 				[types.insertNode] = {
 					active = {
-						virt_text = {{"●", "GruvboxBlue"}}
+						virt_text = {{"", "GruvboxBlue"}}
 					}
 				}
 			},

@@ -120,8 +120,14 @@ vim.diagnostic.config({
 	float = false,
 	underline = true,
 	severity_sort = true,
-	virtual_text = { prefix = "󰝗 " },
-	virtual_lines = { current_line = true },
+	virtual_text = false,
+	-- virtual_text = { prefix = "", suffix = "" },
+	virtual_lines = {
+		current_line = true,
+		format = function (diagnostic)
+			return " " .. diagnostic.message .. "  "
+		end
+	},
    -- signs = {
    --    text = {
    --       [vim.diagnostic.severity.INFO]  = '',
