@@ -78,8 +78,8 @@ return {
 			},
 			category_icons = {},
 			prefix_format = {
-				agenda = "  %?-2i %t ",
-				todo = " %i %-12:c",
+				agenda = "%l%?-12t% s",
+				todo = "%l%?-12t% s",
 				tags = " %i %-12:c",
 				search = " %i %-12:c",
 			},
