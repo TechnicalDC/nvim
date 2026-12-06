@@ -100,6 +100,9 @@ return {
 				-- 	return vim.o.columns >= 120 and "ivy_split" or "dropdown"
 				-- end,
 			},
+			sources = {
+				icons = {layout = "ivy"}
+			},
 			layouts = {
 				sidebar = {
 					preview = "main",
