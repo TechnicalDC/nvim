@@ -89,6 +89,7 @@ set.signcolumn    = "auto:1"
 set.conceallevel  = 2
 set.concealcursor = 'nc'
 set.undofile      = true
+-- set.messagesopt 	= "maxheight:50,pager:<CR>,timeout:4000"
 -- set.cmdheight     = 0
 
 -- SHELL {{{
