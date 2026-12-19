@@ -205,7 +205,11 @@ return {
 		styles = {
 			lazygit = { backdrop = 100}
 		},
-		notifier = { enabled = true, },
+		notifier = {
+			enabled = true,
+			style = "minimal",
+			margin = { top = 0, right = 0, bottom = 0 },
+		},
 		quickfile = { enabled = true },
 		scope = { enabled = true },
 		scroll = { enabled = true },
