@@ -61,10 +61,18 @@ local get_diagnotics = function ()
 			 apply_style("D", vim.diagnostic.status(), "") .. " " or ""
 end
 
+-- local org_statusline = function ()
+-- 	local text = require("org").statusline(),
+-- 	return text ~= "" and
+-- 			 apply_style("C", text, "") .. " " or ""
+-- end
+
 function _G.setup_statusline()
 	return table.concat {
 		get_current_mode(),
 		-- get_filename(),
+		" ",
+		apply_style("F", vim.bo.filetype ~= "" and vim.bo.filetype or "Unknown", ""),
 		" %<",
 		"%=",
 		require("org.extensions.pomodoro").statusline(),

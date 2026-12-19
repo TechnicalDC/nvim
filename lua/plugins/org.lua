@@ -27,6 +27,7 @@ return {
 			bullets = true, -- e.g. { "◉", "○", "✸", "✿" }
 			indent_mode = true,
 		},
+		clock = {statusline_icon = ""},
 		capture = {
 			templates = {
 				t = {
