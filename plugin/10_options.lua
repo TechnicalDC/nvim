@@ -117,6 +117,20 @@ vim.filetype.add({
    }
 })
 
+
+local signs = {
+	[vim.diagnostic.severity.INFO]  = 'I',
+	[vim.diagnostic.severity.WARN]  = 'W',
+	[vim.diagnostic.severity.HINT]  = 'H',
+	[vim.diagnostic.severity.ERROR] = 'E',
+}
+local hl_map = {
+	[vim.diagnostic.severity.INFO]  = 'StatusLineInfo',
+	[vim.diagnostic.severity.WARN]  = 'StatusLineWarn',
+	[vim.diagnostic.severity.HINT]  = 'StatusLineHint',
+	[vim.diagnostic.severity.ERROR] = 'StatusLineError',
+}
+
 vim.diagnostic.config({
 	float = false,
 	underline = true,
@@ -129,20 +143,32 @@ vim.diagnostic.config({
 			return " " .. diagnostic.message .. "  "
 		end
 	},
-   -- signs = {
-   --    text = {
-   --       [vim.diagnostic.severity.INFO]  = '',
-   --       [vim.diagnostic.severity.WARN]  = '',
-   --       [vim.diagnostic.severity.HINT]  = '󰌵',
-   --       [vim.diagnostic.severity.ERROR] = '',
-   --    }
-   -- }
+	-- signs = {
+	--    text = {
+	--       [vim.diagnostic.severity.INFO]  = '',
+	--       [vim.diagnostic.severity.WARN]  = '',
+	--       [vim.diagnostic.severity.HINT]  = '󰌵',
+	--       [vim.diagnostic.severity.ERROR] = '',
+	--    }
+	-- }
+	status = {
+		format = function(counts)
+			local items = {}
+			for level, _ in ipairs(vim.diagnostic.severity) do
+				local count = counts[level] or 0
+				if count > 0 then
+					table.insert(items, ("%s:%s"):format(signs[level], count))
+				end
+			end
+			return table.concat(items, " ")
+		end
+	}
 })
 
--- CUSTOM FOLD TEXT {{{
-function _G.custom_fold_text()
-	local line = vim.fn.getline(vim.v.foldstart)
-	line = string.gsub(line, " {+", "")
-	return line .. " "
-end
--- }}}
+	-- CUSTOM FOLD TEXT {{{
+		function _G.custom_fold_text()
+			local line = vim.fn.getline(vim.v.foldstart)
+			line = string.gsub(line, " {+", "")
+			return line .. " "
+		end
+		-- }}}

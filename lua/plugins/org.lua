@@ -215,7 +215,9 @@ return {
 			timeline = true,
 			sidebar = true,
 			lsp = true,
-			cli = true,
+			cli = {
+				install_dir = "~/.local/bin/"
+			},
 		}
 	},
 }
