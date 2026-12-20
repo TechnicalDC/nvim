@@ -26,7 +26,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 local enabled_lsp_servers = {
 	lua_ls = "lua-language-server",
 	ts_ls = "typescript-language-server",
-	markdown_oxide = "markdown_oxide",
+	-- markdown_oxide = "markdown_oxide",
 	tinymist = "tinymist",
 	jdtls = "jdtls",
 }
@@ -45,21 +45,21 @@ vim.lsp.config("*", {
 vim.lsp.config('tinymist', { cmd = { 'tinymist' }, filetypes = { 'typst' }, root_markers = { '.git' }, })
 
 -- Use the function call form to MERGE (not replace) the config
-vim.lsp.config('markdown_oxide', {
-	-- Ensure that dynamicRegistration is enabled! This allows the LS to take into account actions like the
-	-- Create Unresolved File code action, resolving completions for unindexed code blocks, ...
-	capabilities = vim.tbl_deep_extend(
-		'force',
-		capabilities,
-		{
-			workspace = {
-				didChangeWatchedFiles = {
-					dynamicRegistration = true,
-				},
-			},
-		}
-	),
-})
+-- vim.lsp.config('markdown_oxide', {
+-- 	-- Ensure that dynamicRegistration is enabled! This allows the LS to take into account actions like the
+-- 	-- Create Unresolved File code action, resolving completions for unindexed code blocks, ...
+-- 	capabilities = vim.tbl_deep_extend(
+-- 		'force',
+-- 		capabilities,
+-- 		{
+-- 			workspace = {
+-- 				didChangeWatchedFiles = {
+-- 					dynamicRegistration = true,
+-- 				},
+-- 			},
+-- 		}
+-- 	),
+-- })
 
 vim.lsp.config("jdtls", {
 	cmd = { "jdtls", "-configuration", "~/.cache/jdtls/config", "-data", "~/.cache/jdtls/workspace" },
