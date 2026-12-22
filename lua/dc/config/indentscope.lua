@@ -2,7 +2,8 @@ require('mini.indentscope').setup({
    options = {
       try_as_border = true,
       border = 'both',
-   }
+   },
+	symbol = "▏"
 })
 
 -- Disable only for certain filetypes (for example, "lua" and "help")

@@ -85,8 +85,8 @@ return {
 		explorer = { enabled = false },
 		indent = {
 			enabled = true,
-			indent = { char = "┊" },
-			scope = { char = "┊" },
+			indent = { char = "▏" },
+			scope = { char = "▎" },
 		},
 		input = { enabled = false },
 		picker = {
@@ -203,12 +203,11 @@ return {
 			}
 		},
 		styles = {
-			lazygit = { backdrop = 100}
+			lazygit = { backdrop = 100},
 		},
 		notifier = {
 			enabled = true,
-			style = "minimal",
-			margin = { top = 0, right = 0, bottom = 0 },
+			style = "compact",
 		},
 		quickfile = { enabled = true },
 		scope = { enabled = true },
