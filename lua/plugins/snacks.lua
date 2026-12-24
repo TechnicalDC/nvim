@@ -172,7 +172,7 @@ return {
 						height = 0.4,
 						border = "top",
 						title = " {title} {live} {flags}",
-						title_pos = "left",
+						title_pos = "center",
 						{ win = "input", height = 1, border = "none" },
 						{
 							box = "horizontal",

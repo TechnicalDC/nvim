@@ -10,7 +10,9 @@ return {
 			separator = " │ ",
 		},
 		win = {
-			border = "rounded"
+			border = "single",
+			title = true,
+			title_pos = "center",
 		}
 	},
 	keys = {
