@@ -29,7 +29,10 @@ return {
 		{ "<leader>fW", function() require("snacks").picker.grep() end, desc = "Grep" },
 		{ "<leader>fw", function() require("snacks").picker.grep_word() end, desc = "Visual selection or word", mode = { "n", "x" } },
 		{ "<leader>fm", function() require("snacks").picker.marks() end, desc = "Marks" },
+		{ "<leader>fM", function() require("snacks").picker.man() end, desc = "Man" },
+		{ "<leader>fs", function() require("snacks").picker.quickfix() end, desc = "Quickfix" },
 		{ "<leader>fs", function() require("snacks").picker.lsp_symbols() end, desc = "LSP Symbols" },
+		{ "<leader>fz", function() require("snacks").picker.zoxide() end, desc = "Zoxide" },
 		{ "gd", function() require("snacks").picker.lsp_definitions() end, desc = "Goto Definition" },
 		{ "gD", function() require("snacks").picker.lsp_declarations() end, desc = "Goto Declaration" },
 		{ "gr", function() require("snacks").picker.lsp_references() end, nowait = true, desc = "References" },
@@ -46,7 +49,7 @@ return {
 		dashboard = {
 			enabled = true,
 			preset = {
-				header = headers.dc,
+				header = headers.neovim_alt,
 				keys = {
 				},
 			},
@@ -95,7 +98,7 @@ return {
 			layout = {
 				cycle = true,
 				--- Use the default layout or vertical if the window is too narrow
-				preset = "ivy"
+				preset = "default"
 				-- preset = function()
 				-- 	return vim.o.columns >= 120 and "ivy_split" or "dropdown"
 				-- end,
@@ -104,6 +107,23 @@ return {
 				icons = {layout = "ivy"}
 			},
 			layouts = {
+				default = {
+					layout = {
+						backdrop = false,
+						box = "horizontal",
+						width = 0.8,
+						min_width = 120,
+						height = 0.8,
+						{
+							box = "vertical",
+							border = true,
+							title = "{title} {live} {flags}",
+							{ win = "input", height = 1, border = "bottom" },
+							{ win = "list", border = "none" },
+						},
+						{ win = "preview", title = "{preview}", border = true, width = 0.5 },
+					},
+				},
 				sidebar = {
 					preview = "main",
 					layout = {
@@ -135,7 +155,7 @@ return {
 						height = 0.4,
 						border = "top",
 						title = " {title} {live} {flags}",
-						title_pos = "left",
+						title_pos = "center",
 						{ win = "input", height = 1, border = "bottom" },
 						{
 							box = "horizontal",
