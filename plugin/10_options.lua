@@ -90,7 +90,7 @@ set.conceallevel  = 2
 set.concealcursor = 'nc'
 set.undofile      = true
 -- set.messagesopt 	= "maxheight:50,pager:<CR>,timeout:4000"
--- set.cmdheight     = 0
+set.cmdheight     = 0
 
 -- SHELL {{{
 if vim.fn.has("win32") == 1 then
@@ -132,7 +132,9 @@ local hl_map = {
 }
 
 vim.diagnostic.config({
-	float = false,
+	float = {
+		header = "Diagnostics:"
+	},
 	underline = true,
 	severity_sort = true,
 	virtual_text = false,
@@ -165,10 +167,11 @@ vim.diagnostic.config({
 	}
 })
 
-	-- CUSTOM FOLD TEXT {{{
-		function _G.custom_fold_text()
-			local line = vim.fn.getline(vim.v.foldstart)
-			line = string.gsub(line, " {+", "")
-			return line .. " "
-		end
-		-- }}}
+-- CUSTOM FOLD TEXT {{{
+function _G.custom_fold_text()
+	local line = vim.fn.getline(vim.v.foldstart)
+	local lines = vim.v.foldend - vim.v.foldstart
+	line = string.gsub(line, " {+", "")
+	return (line .. ' ... (%d lines) '):format(lines)
+end
+-- }}}

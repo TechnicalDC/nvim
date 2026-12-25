@@ -59,7 +59,20 @@ return {
 				end,
 			},
 			sections = {
-				{ section = "header" },
+				-- { section = "header" },
+				headers.getMyHeader(),
+				function()
+					local v = vim.version()
+					return {
+						align = "center",
+						text = {
+							{
+								string.format("~ v%d.%d.%d ~\n", v.major, v.minor, v.patch),
+								hl = "String",
+							},
+						},
+					}
+				end,
 				{ hidden = true, icon = " ", key = "f", desc = "find File", action = ":lua Snacks.dashboard.pick('files')" },
 				{ hidden = true, icon = " ", key = "n", desc = "new File", action = ":ene | startinsert" },
 				{ hidden = true, icon = " ", key = "s", desc = "session", action = ":lua require('mini.sessions').select()" },
