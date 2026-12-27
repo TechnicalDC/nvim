@@ -90,7 +90,7 @@ set.conceallevel  = 2
 set.concealcursor = 'nc'
 set.undofile      = true
 -- set.messagesopt 	= "maxheight:50,pager:<CR>,timeout:4000"
-set.cmdheight     = 0
+set.cmdheight     = 1
 
 -- SHELL {{{
 if vim.fn.has("win32") == 1 then

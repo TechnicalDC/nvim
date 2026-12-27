@@ -16,5 +16,5 @@ nmap( "<leader>sS", function ()
 end, "Create session (global)" )
 
 require('mini.sessions').setup({
-	file = '.Session.vim',
+	file = 'Session.vim',
 })
