@@ -102,8 +102,8 @@ return {
 		explorer = { enabled = false },
 		indent = {
 			enabled = true,
-			indent = { char = "▏" },
-			scope = { char = "▎" },
+			indent = { char = "┊" },
+			scope = { char = "┊" },
 		},
 		input = { enabled = false },
 		picker = {
