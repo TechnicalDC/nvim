@@ -33,7 +33,7 @@ return {
 		{ "<leader>fs", function() require("snacks").picker.quickfix() end, desc = "Quickfix" },
 		{ "<leader>fs", function() require("snacks").picker.lsp_symbols() end, desc = "LSP Symbols" },
 		{ "<leader>fz", function() require("snacks").picker.zoxide() end, desc = "Zoxide" },
-		{ "<leader>tt", function() require("snacks").terminal.toggle() end, desc = "Zoxide" },
+		{ "<leader>tt", function() require("snacks").terminal.toggle() end, desc = "Terminal" },
 		{ "gd", function() require("snacks").picker.lsp_definitions() end, desc = "Goto Definition" },
 		{ "gD", function() require("snacks").picker.lsp_declarations() end, desc = "Goto Declaration" },
 		{ "gr", function() require("snacks").picker.lsp_references() end, nowait = true, desc = "References" },
