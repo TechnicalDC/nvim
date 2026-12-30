@@ -22,6 +22,13 @@ return {
 		{ "<leader>fr",  function() require("snacks").picker.recent() end,      desc = "Open recent files" },
 		{ "<leader>fhi", function() require("snacks").picker.highlights() end,      desc = "Open highlights" },
 		{ "<leader>ff",  function() require("snacks").picker.files() end,   desc = "Open files" },
+		{ "<leader>fF",  function()
+			local opts = {
+				dirs = { vim.fn.expand("%:h") }
+			}
+			require("snacks").picker.files(opts) end,
+			desc = "Open files for current buffer"
+		},
 		{ "<leader>fc",  function() require("snacks").picker.colorschemes() end, desc = "Change colorscheme" },
 		{ "<leader>fd",  function() require("snacks").picker.diagnostics() end,  desc = "Open diagnostics" },
 		{ "<leader>fhl", function() require("snacks").picker.help() end,    desc = "Open help" },
