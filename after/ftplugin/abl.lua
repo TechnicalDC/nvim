@@ -4,14 +4,11 @@ vim.opt_local.shiftwidth = 3
 vim.opt_local.softtabstop = 3
 vim.opt_local.undofile = true
 vim.opt_local.commentstring="/* %s */"
+vim.opt_local.foldmethod = "indent"
 vim.opt_local.listchars = "eol:󰌑"
 				 .. ",tab:  "
-				 .. ",leadtab:┊ "
+				 .. ",leadtab:▏ "
 				 .. ",nbsp:␣"
-				 .. ",lead:·"
-				 .. ",leadmultispace:·"
-				 .. ",trail:·"
-				 .. ",space:·"
 				 .. ",extends:>"
 				 .. ",precedes:<"
 

@@ -60,7 +60,7 @@ set.fillchars:append({
 -- set.listchars = "eol:󱞥"
 set.listchars = "eol: "
 				 .. ",tab:  "
-				 .. ",leadtab:┊ "
+				 .. ",leadtab:▏ "
 				 .. ",nbsp:␣"
 				 -- .. ",lead:·"
 				 -- .. ",leadmultispace:·"
@@ -111,12 +111,20 @@ vim.filetype.add({
       rasi = "css",
       tex = "tex",
       md = "markdown",
-      i = "progress",
-      p = "progress",
-      cls = "progress",
+      i = "abl",
+      p = "abl",
+      cls = "abl",
    }
 })
 
+-- vim.treesitter.language.register("abl", { "abl" })
+-- -- Enable Tree-sitter highlighting
+-- vim.api.nvim_create_autocmd("FileType", {
+-- 	pattern = "abl",
+-- 	callback = function(args)
+-- 		vim.treesitter.start(args.buf, "abl")
+-- 	end,
+-- })
 
 local signs = {
 	[vim.diagnostic.severity.INFO]  = 'I',
