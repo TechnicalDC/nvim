@@ -34,6 +34,7 @@ set.foldmethod     = "marker"
 set.foldmarker     = "{{{,}}}"
 set.foldexpr       = "v:lua.vim.treesitter.foldexpr()"
 set.foldtext       = "v:lua.custom_fold_text()"
+-- set.foldtext       = "v:lua.custom_fold_text()"
 set.helpheight   = 15
 set.showbreak    = "󱞩 "
 -- set.statuscolumn = "%s%=%{v:virtnum == 0 ? (v:relnum ? v:relnum : v:lnum) : ''} "
@@ -113,10 +114,19 @@ vim.filetype.add({
       md = "markdown",
       i = "progress",
       p = "progress",
-      cls = "progress",
+      cls = "abl",
    }
 })
 
+vim.wo.foldmethod = "expr"
+vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.treesitter.language.register("abl", "abl")
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "abl",
+    callback = function(args)
+        vim.treesitter.start(args.buf, "abl")
+    end,
+})
 
 local signs = {
 	[vim.diagnostic.severity.INFO]  = 'I',
@@ -168,10 +178,67 @@ vim.diagnostic.config({
 })
 
 -- CUSTOM FOLD TEXT {{{
+local function get_line_highlights(buf, row)
+    local line = vim.api.nvim_buf_get_lines(
+        buf,
+        row,
+        row + 1,
+        false
+    )[1]
+
+    local chunks = {}
+    local current_hl
+    local current_text = ""
+
+    for col = 0, #line - 1 do
+        local captures = vim.treesitter.get_captures_at_pos(
+            buf,
+            row,
+            col
+        )
+
+        local hl = "Normal"
+
+        if #captures > 0 then
+            hl = "@" .. captures[#captures].capture
+        end
+
+        local char = line:sub(col + 1, col + 1)
+
+        if hl == current_hl then
+            current_text = current_text .. char
+        else
+            if current_text ~= "" then
+                chunks[#chunks + 1] = {
+                    current_text,
+                    current_hl,
+                }
+            end
+
+            current_text = char
+            current_hl = hl
+        end
+    end
+
+    if current_text ~= "" then
+        chunks[#chunks + 1] = {
+            current_text,
+            current_hl,
+        }
+    end
+
+    return chunks
+end
 function _G.custom_fold_text()
-	local line = vim.fn.getline(vim.v.foldstart)
-	local lines = vim.v.foldend - vim.v.foldstart
-	line = string.gsub(line, " {+", "")
-	return (line .. ' ... (%d lines) '):format(lines)
+	local chunks = get_line_highlights(0, vim.v.foldstart - 1)
+
+	table.insert(chunks, {
+		("  [%d lines]"):format(
+			vim.v.foldend - vim.v.foldstart + 1
+		),
+		"Comment",
+	})
+
+	return chunks
 end
 -- }}}
