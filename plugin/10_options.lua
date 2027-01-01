@@ -61,10 +61,10 @@ set.fillchars:append({
 -- set.listchars = "eol:󱞥"
 set.listchars = "eol: "
 				 .. ",tab:  "
-				 .. ",leadtab:┊ "
+				 .. ",leadtab:▏ "
 				 .. ",nbsp:␣"
-				 .. ",lead:·"
-				 .. ",leadmultispace:·"
+				 -- .. ",lead:·"
+				 -- .. ",leadmultispace:·"
 				 .. ",trail: "
 				 .. ",extends:>"
 				 .. ",precedes:<"
@@ -112,8 +112,8 @@ vim.filetype.add({
       rasi = "css",
       tex = "tex",
       md = "markdown",
-      i = "progress",
-      p = "progress",
+      i = "abl",
+      p = "abl",
       cls = "abl",
    }
 })
