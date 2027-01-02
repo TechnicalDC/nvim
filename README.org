@@ -2,7 +2,7 @@
 
 ** Screenshots
 
-[[https://raw.githubusercontent.com/TechnicalDC/nvim/refs/heads/main/images/dashboard.png][dashboard]]
+[[https://raw.githubusercontent.com/TechnicalDC/nvim/refs/heads/main/images/dashboard.png]]
 
 ** Plugins
 
