@@ -1,35 +1,35 @@
 * Neovim Configs
 
+** Screenshots
+
+[[https://raw.githubusercontent.com/TechnicalDC/nvim/refs/heads/main/images/dashboard.png][dashboard]]
+
 ** Plugins
 
-   - base16-nvim 
-   - luasnip
-   - blink.cmp
-   - mini.nvim
-   - orgmode
-     - org-roam
-     - org-modern
-     - org-bullets
-   - telescope.nvim
-     - telescope-orgmode.nvim
-     - telescope-ui-select.nvim
-     - telescope-fzf-native.nvim
-   - neogit
+- base16-nvim 
+- luasnip
+- blink.cmp
+- mini.nvim
+- org.nvim
+- whichkey.nvim
+- nvim-treesitter
+- snacks.nvim
 
 ** Installation
 
-   #+begin_src shell
-   # Linux
-   git clone https://github.com/TechnicalDC/NvConf ~/.config/nvim
+#+begin_src shell
+  # Linux
+  git clone https://github.com/TechnicalDC/NvConf ~/.config/nvim
 
-   # Windows
-   git clone https://github.com/TechnicalDC/NvConf ~/Appdata/Local/nvim
-   #+end_src
+  # Windows
+  git clone https://github.com/TechnicalDC/NvConf ~/Appdata/Local/nvim
+#+end_src
 
 
 
 ** Keymaps
 
-   | Keys          | Description                |
-   |---------------+----------------------------|
-   | Space + f + f | Open files using telescope |
+| Keys          | Description                |
+|---------------+----------------------------|
+| Space + f + f | Open files using telescope |
+
