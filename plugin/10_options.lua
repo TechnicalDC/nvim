@@ -28,17 +28,19 @@ set.wildmenu       = true
 set.wildmode       = "longest:full,list:full"
 set.wildignore     = "*.o,*.obj,*.bak,*.exe,*.hi,*.dyn_hi,*.dyn_o,*.zip,*.pdf,*.gif,*.png,*.jpg,*.mp4,*mp3"
 set.foldenable     = true
-set.foldlevel      = 0
-set.foldcolumn     = '0'
+set.foldlevel      = 99
+set.foldcolumn     = 'auto:1'
+set.foldminlines   = 5
 set.foldmethod     = "marker"
 set.foldmarker     = "{{{,}}}"
 set.foldexpr       = "v:lua.vim.treesitter.foldexpr()"
-set.foldtext       = "v:lua.custom_fold_text()"
+set.foldtext       = ""
 -- set.foldtext       = "v:lua.custom_fold_text()"
 set.helpheight   = 15
 set.showbreak    = "󱞩 "
 -- set.statuscolumn = "%s%=%{v:virtnum == 0 ? (v:relnum ? v:relnum : v:lnum) : ''} "
 -- set.statuscolumn = " %s%=%l%#LineNr#▕ "
+set.statuscolumn="%@SignCb@%s%=%T%@NumCb@%l %C "
 
 -- Special UI symbols. More is set via 'mini.basics' later.
 set.fillchars:append({
@@ -93,7 +95,6 @@ set.undofile      = true
 -- set.messagesopt 	= "maxheight:50,pager:<CR>,timeout:4000"
 set.cmdheight     = 1
 
--- SHELL {{{
 if vim.fn.has("win32") == 1 then
 	set.shell = vim.fn.executable "powershell" == 1 and "powershell" or "pwsh"
 	set.shellcmdflag = "-NoLogo -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;"
@@ -104,7 +105,6 @@ if vim.fn.has("win32") == 1 then
 else
 	set.shell = "fish"
 end
--- }}}
 
 vim.filetype.add({
    pattern = { [".*/hypr/.*%.conf"] = "hyprlang" },
@@ -177,7 +177,6 @@ vim.diagnostic.config({
 	}
 })
 
--- CUSTOM FOLD TEXT {{{
 local function get_line_highlights(buf, row)
     local line = vim.api.nvim_buf_get_lines(
         buf,
@@ -241,4 +240,3 @@ function _G.custom_fold_text()
 
 	return chunks
 end
--- }}}

@@ -24,7 +24,7 @@ return {
 			--- #+STARTUP: hidestars / showstars).
 			hide_leading_stars = true,
 			--- Replace headline stars with symbols. false or list per level.
-			bullets = true, -- e.g. { "◉", "○", "✸", "✿" }
+			bullets = { "◉", "○", "✸", "✿" }, -- e.g. { "◉", "○", "✸", "✿" }
 			indent_mode = true,
 		},
 		clock = {statusline_icon = ""},
