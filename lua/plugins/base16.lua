@@ -12,7 +12,7 @@ return {
 			illuminate = true,
 			dapui = true,
 		})
-		require('matugen').setup()
+		require('pollen-theme').setup()
 		require("dc.highlights").solid()
 	end,
 }
